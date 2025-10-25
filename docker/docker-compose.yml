@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  eureka-server:
+    build: ./backend/eureka-server
+    ports:
+      - "8761:8761"
+  
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: productdb
+    ports:
+      - "3306:3306"
+
+  product-service:
+    build: ./backend/product-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+      - mysql
+
+  react-app:
+    build: ./frontend/react-app
+    ports:
+      - "3000:80"
